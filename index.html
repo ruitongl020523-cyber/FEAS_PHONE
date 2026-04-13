@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEAS — Grow with Certainty</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#08080a;color:rgba(255,255,255,.88);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 600px 400px at 25% 15%,rgba(56,138,221,.1) 0%,transparent 70%),radial-gradient(ellipse 500px 500px at 80% 55%,rgba(200,140,50,.06) 0%,transparent 70%)}
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(40px) saturate(150%);-webkit-backdrop-filter:blur(40px) saturate(150%);border-radius:20px;border:1px solid rgba(255,255,255,.07)}
+.container{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 24px 60px}
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:56px;opacity:0;animation:fu .8s .2s forwards}
+.logo svg{width:28px;height:28px}
+.logo span{font-size:15px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.6)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,8vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.5px;margin-bottom:16px;opacity:0;animation:fu .8s .4s forwards}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,#5ac8fa,#007aff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tagline{font-size:15px;color:rgba(255,255,255,.35);line-height:1.7;max-width:320px;margin-bottom:48px;opacity:0;animation:fu .8s .6s forwards}
+.hero .cta{opacity:0;animation:fu .8s .8s forwards}
+.scroll-line{width:1px;height:50px;background:linear-gradient(rgba(255,255,255,.15),transparent);margin:32px auto 0;opacity:0;animation:fu .8s 1s forwards}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+section{padding:56px 0}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,122,255,.8);margin-bottom:12px}
+section h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.4px;margin-bottom:16px}
+section p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.8;margin-bottom:14px}
+.divider{width:40px;height:1px;background:rgba(255,255,255,.08);margin:0 auto}
+.stats{display:flex;gap:8px;margin:24px 0}
+.stat{flex:1;padding:20px 12px;text-align:center}
+.stat .num{font-size:28px;font-weight:800;color:#fff;margin-bottom:2px}
+.stat .num em{font-style:normal;background:linear-gradient(135deg,#5ac8fa,#007aff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lbl{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.5px}
+.steps{display:flex;flex-direction:column;gap:0;margin:24px 0}
+.step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.step:last-child{border:none}
+.step-num{width:32px;height:32px;border-radius:10px;background:rgba(0,122,255,.1);border:1px solid rgba(0,122,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#007aff;flex-shrink:0}
+.step h3{font-size:14px;font-weight:600;color:rgba(255,255,255,.82);margin-bottom:3px}
+.step p{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6;margin:0}
+.score-card{padding:28px;text-align:center;margin:24px 0}
+.score-ring{width:90px;height:90px;margin:0 auto 14px;position:relative}
+.score-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:7}
+.ring-fg{fill:none;stroke:#007aff;stroke-width:7;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:52}
+.score-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-c .big{font-size:28px;font-weight:800;color:#fff}
+.score-c .sm{font-size:9px;color:rgba(255,255,255,.3)}
+.dims{display:flex;flex-direction:column;gap:8px;margin-top:16px;text-align:left}
+.dim{display:flex;align-items:center;gap:8px}
+.dim-l{font-size:11px;color:rgba(255,255,255,.35);width:90px}
+.dim-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.dim-f{height:100%;border-radius:3px}
+.dim-f.b{background:#007aff}.dim-f.g{background:#34c759}.dim-f.o{background:#ff9500}
+.dim-v{font-size:10px;font-weight:700;width:22px;text-align:right}
+.dim-v.b{color:#007aff}.dim-v.g{color:#34c759}.dim-v.o{color:#ff9500}
+.testimonials{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.testi{padding:20px}
+.testi q{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;font-style:italic;display:block;margin-bottom:10px}
+.testi .who{font-size:11px;color:rgba(255,255,255,.25)}
+.footer{text-align:center;padding:48px 0 24px;border-top:1px solid rgba(255,255,255,.05)}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.footer-logo svg{width:18px;height:18px}
+.footer-logo span{font-size:12px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.4)}
+.footer p{font-size:11px;color:rgba(255,255,255,.15);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container">
+
+  <div class="hero">
+    <div class="logo">
+      <img src="data:image/png;base64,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" style="width:28px;height:28px;object-fit:contain;filter:brightness(10)">
+      <span>FEAS</span>
+    </div>
+    <h1>Every child deserves a <em>certain</em> future.</h1>
+    <p class="tagline">FEAS tracks your child's growth from day one — so their future is never left to chance.</p>
+    <div class="scroll-line"></div>
+  </div>
+
+  <section>
+    <div class="sec-label">Why FEAS</div>
+    <h2>The pressure to succeed starts earlier than ever.</h2>
+    <p>87% of parents feel anxious about their child's future employment. Families begin career preparation as early as age 6. Schools assess. Employers filter. But the data is fragmented and incomplete.</p>
+    <p>FEAS brings it all together — one system, from birth to career.</p>
+    <div class="stats">
+      <div class="stat glass"><div class="num"><em>87%</em></div><div class="lbl">of parents anxious about child's future</div></div>
+      <div class="stat glass"><div class="num"><em>Age 6</em></div><div class="lbl">average start of career preparation</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="sec-label">How it works</div>
+    <h2>Three systems. One certain future.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div><h3>GrowID wearable</h3><p>Worn from birth. Tracks behavior, focus, sleep, emotional response, and daily activity — continuously, with zero interruption.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div><h3>FEAS Score</h3><p>A composite score across four dimensions: physiological stability, behavioral consistency, emotional regulation, and path alignment. Updated daily. Visible to parents, schools, and future employers.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div><h3>Career allocation</h3><p>At age 18, FEAS assigns a career based on 6,570 days of data. No application needed. No interview required.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="sec-label">The FEAS Score</div>
+    <h2>A complete picture of your child's potential.</h2>
+    <p>Four dimensions. One score. Clear, objective, and always up to date.</p>
+    <div class="score-card glass">
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="36"/><circle class="ring-fg" cx="45" cy="45" r="36" style="stroke-dashoffset:68"/></svg>
+        <div class="score-c"><div class="big">71</div><div class="sm">/100</div></div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,.3);margin-bottom:4px">Mia Chen, Age 14 · Top 27%</div>
+      <div class="dims">
+        <div class="dim"><div class="dim-l">Physiological</div><div class="dim-bar"><div class="dim-f b" style="width:75%"></div></div><div class="dim-v b">75</div></div>
+        <div class="dim"><div class="dim-l">Behavioral</div><div class="dim-bar"><div class="dim-f b" style="width:68%"></div></div><div class="dim-v b">68</div></div>
+        <div class="dim"><div class="dim-l">Emotional Reg.</div><div class="dim-bar"><div class="dim-f g" style="width:79%"></div></div><div class="dim-v g">79</div></div>
+        <div class="dim"><div class="dim-l">Path Alignment</div><div class="dim-bar"><div class="dim-f o" style="width:53%"></div></div><div class="dim-v o">53</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="sec-label">Families</div>
+    <h2>Trusted by families worldwide.</h2>
+    <div class="testimonials">
+      <div class="testi glass">
+        <q>Before FEAS, I was constantly guessing what was best for my daughter. Now I just check the score every morning. It's like having a co-parent who actually knows what they're doing.</q>
+        <div class="who">— Parent of a 9-year-old, Seoul</div>
+      </div>
+      <div class="testi glass">
+        <q>My son's Path Alignment went up 12 points after we adjusted his schedule based on FEAS recommendations. He's on track for engineering now.</q>
+        <div class="who">— Parent of an 11-year-old, Singapore</div>
+      </div>
+      <div class="testi glass">
+        <q>I wish this existed when I was growing up. At least my kids won't have to face the uncertainty I did.</q>
+        <div class="who">— Parent of a 6-year-old, Mumbai</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GROWID PRODUCT -->
+  <section>
+    <div class="sec-label">The device</div>
+    <h2>GrowID. Worn from day one.</h2>
+    <p>A next-generation biometric AR headset designed for children ages 0–18. Seamless, passive, and always connected to the FEAS national network.</p>
+
+    <div class="glass" style="padding:28px;text-align:center;margin:24px 0">
+      <div style="font-size:18px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:4px">GrowID AR Headset</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);margin-bottom:20px">Always watching. Always learning. Your child's future, secured from day one.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">24/7 biometric tracking</div>
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">Emotional recognition</div>
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">Holographic AR overlay</div>
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">FEAS network integration</div>
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">Passive data collection</div>
+        <div style="padding:8px 14px;border-radius:10px;background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.12);font-size:11px;color:rgba(255,255,255,.6)">Sleep & recovery sensor</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="glass" style="padding:16px;display:flex;align-items:center;gap:14px">
+        <div style="font-size:24px">☀️</div>
+        <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.8)">Daytime</div><div style="font-size:11px;color:rgba(255,255,255,.35)">Tracks focus, behavior, activity, task completion, and social interactions in real time</div></div>
+      </div>
+      <div class="glass" style="padding:16px;display:flex;align-items:center;gap:14px">
+        <div style="font-size:24px">🌙</div>
+        <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.8)">Nighttime</div><div style="font-size:11px;color:rgba(255,255,255,.35)">Placed at bedside. Records sleep quality, heart rate, recovery speed, and circadian rhythm</div></div>
+      </div>
+      <div class="glass" style="padding:16px;display:flex;align-items:center;gap:14px">
+        <div style="font-size:24px">🔄</div>
+        <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.8)">Daily sync</div><div style="font-size:11px;color:rgba(255,255,255,.35)">Each morning, scores are recalculated across all four dimensions and pushed to the family dashboard</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- THREE DASHBOARDS -->
+  <section>
+    <div class="sec-label">Three different dashboard</div>
+    <h2>Everyone sees what they need to see.</h2>
+    <p>FEAS presents a different interface to each stakeholder. The child sees encouragement. The parent sees control. The company sees data.</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin:24px 0">
+
+      <div class="glass" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,122,255,.1);border:1px solid rgba(0,122,255,.12);display:flex;align-items:center;justify-content:center;font-size:18px">👧</div>
+          <div><div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.85)">Child Dashboard</div><div style="font-size:11px;color:rgba(255,255,255,.3)">Ages 6–18</div></div>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;margin:0 0 12px">Daily score, activity log, achievements, skill tags, and career path progress. Presented as a personal growth tool — but every interaction is recorded.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">FEAS Score</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Activity tracking</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Path progress</span>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.12);display:flex;align-items:center;justify-content:center;font-size:18px">👨‍👩‍👦</div>
+          <div><div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.85)">Parent Dashboard</div><div style="font-size:11px;color:rgba(255,255,255,.3)">Family Assurance Portal</div></div>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;margin:0 0 12px">Full score breakdown, system alerts, deviation warnings, and quick actions. Sleep adjustments, activity enrollment, and career direction — all in one place.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Active alerts</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Quick actions</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">System recommendations</span>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,149,0,.1);border:1px solid rgba(255,149,0,.12);display:flex;align-items:center;justify-content:center;font-size:18px">🏢</div>
+          <div><div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.85)">Company Portal</div><div style="font-size:11px;color:rgba(255,255,255,.3)">Employer Access</div></div>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;margin:0 0 12px">Set minimum score thresholds, required skill tags, and let FEAS auto-match candidates from 12,400+ profiles. No interviews. No resumes. Just pre-screened, pre-scored talent.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Score filtering</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Skill tag matching</span>
+          <span style="font-size:10px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)">Auto-allocation</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="footer-logo">
+      <img src="data:image/png;base64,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" style="width:18px;height:18px;object-fit:contain;filter:brightness(10)">
+      <span>FEAS</span>
+    </div>
+    <p>Future Employability Assurance System<br>National Development Zone, Sector 7<br>Building 01, 200 Republic, 3001<br><br>Grow with certainty.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
